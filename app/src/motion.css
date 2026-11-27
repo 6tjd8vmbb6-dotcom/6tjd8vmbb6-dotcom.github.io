@@ -1,0 +1,52 @@
+/* 화면 진입은 제목에만 적용하고 목록은 즉시 읽을 수 있게 한다. */
+.hero { animation: rise-in 260ms var(--ease); }
+@keyframes rise-in { from { opacity: .65; transform: translateY(6px); } }
+.rule { transform-origin: left center; animation: rule-draw 340ms 40ms var(--ease) both; }
+.rule::before { animation: pop 180ms 40ms var(--ease) both; }
+@keyframes rule-draw { from { transform: scaleX(0); } }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(0); } }
+
+.kpi, .card, .fc-card { transition: transform 220ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease); }
+.kpi-action:hover { transform: translateY(-2px); }
+.kpi-more { display: inline-block; transition: transform 180ms var(--ease); }
+.kpi-action:hover .kpi-more { transform: translateX(3px); }
+.btn span[aria-hidden] { display: inline-block; transition: transform 180ms var(--ease); }
+.btn:hover span[aria-hidden] { transform: translateX(3px); }
+.btn:active, .chip:active, .icon-btn:active { transform: scale(0.97); }
+
+/* 스크롤 등장 */
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 260ms var(--ease) var(--delay, 0ms), transform 260ms var(--ease) var(--delay, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* 등급 분포 막대가 아래에서 자라남 */
+.dist-fill { transform-origin: bottom; transform: scaleY(0); }
+.dist.is-in .dist-fill { transform: scaleY(1); animation: grow-y 360ms var(--ease) both; }
+.dist.is-in .dist-bar:nth-child(2) .dist-fill { animation-delay: 25ms; }
+.dist.is-in .dist-bar:nth-child(3) .dist-fill { animation-delay: 50ms; }
+.dist.is-in .dist-bar:nth-child(4) .dist-fill { animation-delay: 80ms; }
+.dist.is-in .dist-bar:nth-child(5) .dist-fill { animation-delay: 100ms; }
+.dist.is-in .dist-bar:nth-child(6) .dist-fill { animation-delay: 120ms; }
+.dist.is-in .dist-bar:nth-child(n+7) .dist-fill { animation-delay: 140ms; }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.dist-bar:hover .dist-fill { filter: brightness(1.15); }
+
+.badge { transition: background 240ms var(--ease), color 240ms var(--ease); }
+
+/* 차트 그리기 */
+.obs-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 360ms var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.obs-dot { opacity: 0; animation: fade-in 300ms var(--ease) forwards; animation-delay: min(160ms, calc(var(--i) * 20ms)); }
+.fc { opacity: 0; animation: fade-in 200ms 160ms var(--ease) forwards; }
+@keyframes fade-in { to { opacity: 1; } }
+.chart-tip { animation: tip-in 140ms var(--ease) both; }
+@keyframes tip-in { from { opacity: 0; } }
+.picker-pop { animation: pop-in 200ms var(--ease) both; transform-origin: top left; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+.fc-arrow span { transform-origin: left; animation: rule-draw 360ms 50ms var(--ease) both; }
+.fc-arrow i { opacity: 0; animation: fade-in 180ms 200ms var(--ease) forwards; }
+.fc-card { animation: rise-in 260ms var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,266 @@
+/* =====================================================================
+   개인리포트 — 화면(세로로 긴 문서) + 출력(A4 한 장)
+   같은 DOM, 배치만 모드별로 다르게
+   ===================================================================== */
+
+/* ---- 상단 바 ---- */
+.report-actions { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.save-state { font-size: 12px; color: var(--text-3); display: inline-flex; align-items: center; gap: 6px; }
+.save-state::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
+.save-state.err { color: var(--accent); }
+.save-state.err::before { background: var(--accent); }
+
+/* ---- 공통 문서 ---- */
+.report { color: var(--text-2); }
+.report .r-sec { min-width: 0; }
+.r-title { margin: 16px 0 24px; color: var(--text); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
+.r-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
+.r-info dt { font-size: 12px; color: var(--text-3); }
+.r-info dd { margin: 4px 0 0; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.r-info dd .muted { font-weight: 500; font-size: 0.85em; }
+.r-h { margin: 0 0 14px; color: var(--text); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 8px; }
+.r-h-sub { font-size: 12px; font-weight: 500; color: var(--text-3); letter-spacing: 0; }
+.r-label { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.r-foot { margin: 10px 0 0; font-size: 12px; }
+
+.r-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
+.r-grade { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.r-summary .lead { max-width: none; }
+.r-forecast { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; margin: 14px 0 0; font-size: 14px; }
+.r-forecast strong { color: var(--text); }
+
+/* 또래 비교 막대 */
+.peer-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.peer-bars li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 72px 70px; align-items: center; gap: 12px; font-size: 14px; }
+.pb-name { color: var(--text); font-weight: 600; }
+.pb-track { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.pb-mid { position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px dashed var(--text-3); z-index: 1; }
+.pb-fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 5px; background: var(--g3); transform-origin: left; animation: grow-x 360ms var(--ease) both; animation-delay: calc(var(--i) * 20ms); }
+.pb-fill.hi { background: var(--text); }
+@keyframes grow-x { from { transform: scaleX(0); } }
+.pb-val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; font-size: 13px; }
+.peer-bars .pill-grade { justify-self: start; }
+
+/* 강점 · 보완점 */
+.r-strength { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sw-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sw-col .r-h { margin-bottom: 4px; }
+.sw-card { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 12px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.sw-factor { color: var(--text); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.sw-factor::before { content: '▲'; font-size: 9px; color: var(--text); }
+.sw-card.weak .sw-factor::before { content: '▼'; color: var(--accent); }
+.sw-val { grid-row: span 2; align-self: center; font-family: var(--display); font-weight: 700; color: var(--text); font-size: 22px; letter-spacing: -0.03em; white-space: nowrap; }
+.sw-val small { font-family: var(--font); font-size: 12px; color: var(--text-3); margin-left: 3px; letter-spacing: 0; }
+.sw-card .muted { font-size: 12px; }
+
+/* 신체조성 게이지 */
+.r-body { display: flex; flex-direction: column; gap: 20px; }
+.r-body .r-h { margin-bottom: -6px; }
+.gauge-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.gauge-name { color: var(--text); font-weight: 700; min-width: 64px; }
+.gauge-val { font-family: var(--display); font-weight: 700; color: var(--text); font-size: 22px; letter-spacing: -0.03em; margin-right: auto; }
+.gauge-val small { font-family: var(--font); font-size: 12px; color: var(--text-3); margin-left: 3px; letter-spacing: 0; }
+.gauge-track { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.gauge-band { position: absolute; top: 0; bottom: 0; background: rgba(255, 255, 255, 0.2); border-radius: 5px; }
+.gauge-mark { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--bg); animation: slide-in-mark 360ms var(--ease) both; }
+.gauge-mark.out { background: var(--accent); }
+@keyframes slide-in-mark { from { opacity: 0; transform: scale(0.4); } }
+.gauge-scale { display: flex; justify-content: space-between; font-size: 11px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.gauge-range { color: var(--text-2); }
+.gauge .r-foot { margin-top: 2px; }
+
+/* 다음 목표 */
+.goals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.goals li { padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.goal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.goal-factor { color: var(--text); font-weight: 700; }
+.goal-factor .muted { font-weight: 500; font-size: 12px; }
+.goal-delta { font-family: var(--display); color: var(--accent); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+.goal-track { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.goal-track span { display: block; height: 100%; width: var(--w); background: var(--text-2); border-radius: 3px; transform-origin: left; animation: grow-x 360ms var(--ease) both; }
+.goal-sub { font-size: 12px; }
+.goals li.is-extra { border-style: dashed; }
+.goal-tag { align-self: flex-start; font-size: 10.5px; font-weight: 700; color: var(--text-3); letter-spacing: 0.02em; margin-bottom: -2px; }
+.r-goal-done + .goals { margin-top: 12px; }
+.report--print .goal-tag { font-size: 9px; }
+.report--print .r-goal-done { font-size: 11px; }
+.report--print .r-goal-done + .goals { margin-top: 6px; }
+.goal-note { justify-content: center; color: var(--text); font-weight: 600; font-size: 14px; }
+.r-goal-done { margin: 0; }
+.r-goal-done strong { color: var(--text); }
+
+/* 트레이너 입력칸 (화면) */
+.r-input {
+  width: 100%; background: var(--surface); color: var(--text); border: 1px dashed var(--text-3);
+  border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.7; outline: none;
+  transition: border-color 180ms var(--ease), background 180ms var(--ease);
+}
+.r-input:hover { border-color: var(--text-2); }
+.r-input:focus { border-style: solid; border-color: var(--text); background: var(--surface-2); }
+.r-input::placeholder { color: var(--text-3); }
+.r-textarea { resize: none; min-height: 132px; overflow: hidden; display: block; }
+input.r-input { height: 48px; padding: 0 16px; }
+input[type='date'].r-input { color-scheme: dark; }
+.r-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.sign-field { display: flex; flex-direction: column; gap: 8px; }
+.r-written { color: var(--text); white-space: pre-wrap; margin: 0; line-height: 1.7; }
+.r-lines { display: flex; flex-direction: column; gap: 22px; padding-top: 18px; }
+.r-lines span, .blank { display: block; border-bottom: 1px solid var(--line); }
+.blank { display: inline-block; width: 130px; height: 1.2em; vertical-align: bottom; }
+.sign-mark { margin-left: 12px; color: var(--text-3); font-size: 0.85em; }
+
+/* ---- 화면 모드: 세로로 긴 문서 ---- */
+.report-screen { max-width: 980px; }
+.report--screen {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px;
+  grid-template-areas:
+    'head head' 'bar bar' 'summary summary' 'history history' 'radar peer'
+    'strength body' 'goals goals' 'notes notes' 'sign sign';
+}
+.r-toolbar { grid-area: bar; position: sticky; top: 64px; z-index: 15; }
+.r-toolbar .picker-bar { position: static; margin: 0 0 8px; padding: 12px 0; background: rgba(10, 10, 10, 0.92); }
+.report-screen { padding-top: 48px; }
+.report--screen .r-sec { padding: 36px 0; border-top: 1px solid var(--line); }
+.report--screen .r-head { border-top: 0; padding-top: 8px; }
+.report--screen .r-title { font-size: clamp(36px, 6vw, 68px); }
+.report--screen .r-summary .lead { font-size: 18px; }
+.r-head { grid-area: head; } .r-summary { grid-area: summary; } .r-history { grid-area: history; }
+.r-radar { grid-area: radar; } .r-peer { grid-area: peer; } .r-strength { grid-area: strength; }
+.r-body { grid-area: body; } .r-goals { grid-area: goals; } .r-notes { grid-area: notes; } .r-sign { grid-area: sign; }
+.report--screen .r-radar .radar { max-width: 420px; margin: 0 auto; }
+.report--screen .r-peer { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+
+.ghist { position: relative; width: 100%; }
+.ghist svg { display: block; overflow: visible; cursor: crosshair; }
+.ghist-grid { stroke: var(--line); }
+.ghist-grid.cert { stroke: #333331; }
+.ghist-line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 360ms var(--ease) forwards; }
+.ghist-dot { fill: var(--text); stroke: var(--surface, #131313); stroke-width: 2; opacity: 0; animation: fade-in 300ms var(--ease) forwards; animation-delay: min(160ms, calc(var(--i) * 20ms)); transition: r 160ms var(--ease); }
+.report--screen .ghist-dot { stroke: var(--bg); }
+.ghist-dot.last { fill: var(--accent); }
+
+@media (max-width: 860px) {
+  .report--screen { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'bar' 'summary' 'history' 'radar' 'peer' 'strength' 'body' 'goals' 'notes' 'sign'; }
+  .r-info { grid-template-columns: 1fr 1fr; }
+  .report-actions { width: 100%; justify-content: space-between; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .r-summary { grid-template-columns: 1fr; gap: 16px; }
+  .r-strength, .r-sign { grid-template-columns: 1fr; }
+  .peer-bars li { grid-template-columns: 64px minmax(0, 1fr) 64px; }
+  .peer-bars .pill-grade { display: none; }
+}
+
+/* =====================================================================
+   출력 탭 (A4)
+   ===================================================================== */
+html.print-mode body { background: #e7e7e3; background-image: none; }
+.print-root {
+  --bg: #ffffff; --surface: #f6f6f3; --surface-2: #ebebe7; --line: #e0e0db;
+  --text: #151515; --text-2: #4b4b48; --text-3: #8a8a84; --g2: #5e5e5a; --g3: #a6a6a0;
+  --accent-soft: rgba(200, 65, 46, 0.1);
+  color-scheme: light; min-height: 100vh; padding-bottom: 40px;
+}
+.print-toolbar {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px;
+  padding: 14px max(16px, calc((100vw - 210mm) / 2)); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid #d9d9d4; color: #4b4b48; font-size: 14px;
+}
+.print-toolbar strong { color: #151515; }
+.print-toolbar-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.a4 {
+  width: 210mm; height: 297mm; margin: 28px auto 0; padding: 11mm 12mm; background: #fff; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+.a4-body { transform-origin: top left; }
+@media (max-width: 860px) { .a4 { zoom: calc(100vw / 230mm); } }
+
+.report--print {
+  font-size: 12px; line-height: 1.5;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 22px;
+  grid-template-areas:
+    'head head' 'summary summary' 'radar peer' 'strength body' 'history goals' 'notes notes' 'sign sign';
+}
+.report--print .r-sec { border-top: 1px solid var(--line); padding-top: 10px; }
+.report--print .r-head { border-top: 0; padding-top: 0; border-bottom: 2px solid var(--text); padding-bottom: 10px; }
+.report--print .meta-row { font-size: 10px; gap: 4px 14px; }
+.report--print .r-title { font-size: 30px; margin: 8px 0 12px; }
+.report--print .r-info { gap: 6px 14px; }
+.report--print .r-info dt { font-size: 9.5px; }
+.report--print .r-info dd { font-size: 12px; margin-top: 1px; }
+.report--print .r-h { font-size: 13px; margin-bottom: 8px; }
+.report--print .r-h-sub, .report--print .r-label, .report--print .r-foot { font-size: 10px; }
+.report--print .r-summary { border-top: 0; padding-top: 4px; gap: 18px; }
+.report--print .lead { font-size: 12.5px; line-height: 1.6; }
+.report--print .r-forecast { font-size: 11px; margin-top: 6px; }
+.report--print .badge-xl { height: 46px; font-size: 24px; padding: 0 16px; }
+.report--print .badge-xl small { font-size: 12px; }
+.report--print .r-radar .radar { max-width: 236px; margin: 0 auto; }
+.report--print .radar-label { font-size: 12px; }
+.report--print .legend { margin-top: 4px; justify-content: center; }
+.report--print .legend-item { height: 20px; font-size: 10px; padding: 0 6px; }
+.report--print .r-peer { display: flex; flex-direction: column; justify-content: center; }
+.report--print .peer-bars { gap: 9px; }
+.report--print .peer-bars li { grid-template-columns: 58px minmax(0, 1fr) 54px 52px; gap: 8px; font-size: 11px; }
+.report--print .pb-val { font-size: 10.5px; }
+.report--print .pill-grade { height: 18px; font-size: 9.5px; padding: 0 7px; }
+.report--print .sw-col { gap: 6px; }
+.report--print .sw-card { padding: 8px 10px; border-radius: 8px; }
+.report--print .sw-val { font-size: 16px; }
+.report--print .sw-card .muted { font-size: 10px; }
+.report--print .r-body { gap: 10px; }
+.report--print .r-body .r-h { margin-bottom: 0; }
+.report--print .gauge-head { margin-bottom: 5px; }
+.report--print .gauge-val { font-size: 15px; }
+.report--print .gauge-track { height: 7px; }
+.report--print .gauge-mark { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-shadow: 0 0 0 2px #fff; }
+.report--print .gauge-scale { font-size: 9.5px; margin-top: 3px; }
+.report--print .goals { grid-template-columns: 1fr; gap: 6px; }
+.report--print .goals li { padding: 7px 10px; gap: 4px; border-radius: 8px; }
+.report--print .goal-delta { font-size: 13px; }
+.report--print .goal-sub { font-size: 10px; }
+.report--print .r-written { font-size: 12px; line-height: 1.65; }
+.report--print .r-notes .r-written { min-height: 54px; }
+.report--print .r-lines { gap: 18px; padding-top: 12px; }
+.report--print .r-sign { border-top: 0; padding-top: 4px; gap: 24px; }
+.report--print .sign-field { flex-direction: row; align-items: baseline; gap: 12px; }
+
+/* A4 배치는 창 너비와 무관하게 고정 (모바일용 미디어쿼리 무력화) */
+.report.report--print .r-info { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.report.report--print .r-summary { grid-template-columns: auto minmax(0, 1fr); }
+.report.report--print .r-strength { grid-template-columns: 1fr 1fr; gap: 12px; }
+.report.report--print .r-sign { grid-template-columns: 1fr 1fr; }
+.report.report--print .peer-bars li { grid-template-columns: 58px minmax(0, 1fr) 54px 52px; }
+.report.report--print .peer-bars .pill-grade { display: inline-flex; }
+.report.report--print .goals { grid-template-columns: 1fr 1fr; }
+.report--print .goal-track { height: 4px; }
+
+/* 흰 종이에서는 등급 명도 램프를 반대로 (1등급 = 가장 진함) */
+.print-root .badge.g1, .print-root .pill-grade.pg1 { background: #151515; color: #fff; }
+.print-root .badge.g2, .print-root .pill-grade.pg2 { background: #5e5e5a; color: #fff; }
+.print-root .badge.g3, .print-root .pill-grade.pg3 { background: #a6a6a0; color: #fff; }
+.print-root .badge.g4, .print-root .badge.g5, .print-root .badge.g6 { background: #ebebe7; color: #4b4b48; box-shadow: none; }
+.print-root .radar-ring.mid { stroke: #c9c9c3; }
+.print-root .radar-series.s-first .radar-shape { stroke: #8f8f89; }
+.print-root .gauge-band { background: rgba(0, 0, 0, 0.12); }
+.print-root .gauge-mark { box-shadow: 0 0 0 2px #fff; }
+.print-root .ghist-grid.cert { stroke: #d2d2cc; }
+.print-root .ghist-dot { stroke: #fff; }
+.print-root .pb-fill { background: #b5b5ae; }
+.print-root .pb-fill.hi { background: #151515; }
+.print-root .goal-track span { background: #5e5e5a; }
+.print-root .legend-item { border: 0; }
+/* 출력물은 애니메이션 없이 최종 상태로 */
+.print-root * { animation: none !important; transition: none !important; }
+.print-root .ghist-line { stroke-dashoffset: 0; }
+.print-root .ghist-dot { opacity: 1; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html.print-mode, html.print-mode body { background: #fff !important; }
+  .print-toolbar { display: none !important; }
+  .print-root { padding: 0; min-height: 0; }
+  .a4 { margin: 0; box-shadow: none; zoom: 1 !important; break-after: avoid; page-break-after: avoid; }
+  .print-root, .print-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chart-tip { display: none !important; }
+}
