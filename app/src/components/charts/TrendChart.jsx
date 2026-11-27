@@ -26,7 +26,8 @@ export default function TrendChart({
   const wrapRef = useRef(null);
   const width = useWidth(wrapRef, 640);
   const [hover, setHover] = useState(null);
-  const m = { l: 48, r: 76, t: 28, b: 34 };
+  // 휴대폰 폭에서는 좌우 여백을 줄여 그래프 영역을 넓힌다
+  const m = width < 480 ? { l: 40, r: 58, t: 28, b: 34 } : { l: 48, r: 76, t: 28, b: 34 };
   const iw = Math.max(120, width - m.l - m.r);
   const ih = height - m.t - m.b;
 
@@ -60,6 +61,13 @@ export default function TrendChart({
   const clampY = (v) => y(Math.max(lo, Math.min(hi, v)));
   const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.date)},${y(p.value)}`).join(' ');
   const last = points.at(-1);
+  // X축 날짜: 오른쪽(예상)부터 채우고, 좁아서 겹치는 라벨은 건너뛴다
+  const xLabels = new Set();
+  let lastX = Infinity;
+  for (let i = all.length - 1; i >= 0; i -= 1) {
+    const px = x(all[i].date);
+    if (lastX - px >= 38) { xLabels.add(all[i].date); lastX = px; }
+  }
 
   const nearest = (clientX, box) => {
     const px = ((clientX - box.left) / box.width) * width;
@@ -136,7 +144,7 @@ export default function TrendChart({
           </g>
         ))}
         {goodLabel && <text x={m.l} y={14} className="axis-note">↑ {goodLabel}</text>}
-        {all.map((p) => (
+        {all.filter((p) => xLabels.has(p.date)).map((p) => (
           <text key={p.date} x={x(p.date)} y={height - 10} textAnchor="middle" className={`tick ${p.kind === 'fc' ? 'tick-fc' : ''}`}>
             {p.kind === 'fc' ? '예상' : fmtShort(p.date)}
           </text>

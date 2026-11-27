@@ -5,6 +5,7 @@ import './styles.css';
 import './insights.css';
 import './motion.css';
 import './report.css';
+import './mobile.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
