@@ -6,6 +6,7 @@ import { peerScore } from '../../lib/peer.js';
 import { fmtNum, forecastMember } from '../../lib/predict.js';
 import { goalsOf, profileOf, strengthsOf, summaryOf } from '../../lib/report.js';
 import GradeBadge from '../GradeBadge.jsx';
+import Brand from '../Brand.jsx';
 import RadarChart from '../charts/RadarChart.jsx';
 import GradeHistory from '../charts/GradeHistory.jsx';
 import { Legend } from '../charts/ChartTooltip.jsx';
@@ -60,8 +61,8 @@ export default function ReportDocument({ member, notes, onNotesChange, mode = 's
       {/* 헤더 */}
       <header className="r-sec r-head">
         <p className="meta-row">
-          <span className="dot" aria-hidden />
-          <span>국민체력100 개인 운동 리포트</span>
+          <Brand />
+          <span>개인 운동 리포트</span>
           <span>발행 {todayStr()}</span>
         </p>
         <h1 className="r-title">{member.name} 님의 운동 리포트</h1>

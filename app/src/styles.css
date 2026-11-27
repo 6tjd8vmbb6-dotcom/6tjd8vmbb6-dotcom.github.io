@@ -59,7 +59,13 @@ button { cursor: pointer; }
   display: flex; align-items: center; gap: 10px;
   color: var(--text); text-decoration: none; font-weight: 800; font-size: 15px; white-space: nowrap;
 }
-.brand-sub { color: var(--text-3); font-weight: 500; margin-left: 2px; }
+.brand-lockup { display: inline-flex; align-items: center; gap: 8px; color: var(--text); white-space: nowrap; }
+.brand-mark { display: block; width: 36px; height: 36px; }
+.brand-word { font: 800 21px/1 var(--display); letter-spacing: -.065em; }
+.report .brand-mark { width: 25px; height: 25px; }
+.report .brand-word { font-size: 16px; }
+.report--print .brand-lockup { color: #171717; }
+@media (max-width: 640px) { .topbar .brand-word { display: none; } }
 .tabs { display: flex; gap: 4px; height: 100%; overflow-x: auto; scrollbar-width: none; }
 .tab {
   position: relative; background: none; border: 0; padding: 0 16px; height: 100%;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import DataSource, { initialSource, noteId } from './components/DataSource.jsx';
 import { fmtFull } from './lib/members.js';
 import Dashboard from './pages/Dashboard.jsx';
+import Brand from './components/Brand.jsx';
 import Insights from './pages/Insights.jsx';
 import Report from './pages/Report.jsx';
 import PrintView from './pages/PrintView.jsx';
@@ -50,9 +51,8 @@ export default function App() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" href="#/dashboard" onClick={(e) => { e.preventDefault(); go('dashboard'); }}>
-            <span className="dot" aria-hidden />
-            국민체력100<span className="brand-sub">회원관리</span>
+          <a className="brand" aria-label="핏트레이스 대시보드" href="#/dashboard" onClick={(e) => { e.preventDefault(); go('dashboard'); }}>
+            <Brand />
           </a>
           <nav className="tabs" role="tablist" aria-label="주요 메뉴">
             {TABS.map((t) => (
