@@ -14,10 +14,10 @@ const easeOut = (t) => 1 - (1 - t) ** 3;
  * 숫자 배열을 이전 값에서 새 값으로 부드럽게 보간 (차트 모핑용).
  * null 값은 보간하지 않고 그대로 둔다.
  */
-export function useTween(target, { duration = 650, from } = {}) {
+export function useTween(target, { duration = 650, from, respectReducedMotion = true } = {}) {
   const key = JSON.stringify(target);
   const reduce = useSyncExternalStore(subscribeMotion, reducedMotion);
-  const instant = reduce || duration <= 0;
+  const instant = (respectReducedMotion && reduce) || duration <= 0;
   const [value, setValue] = useState(() => from ?? target);
   const current = useRef(value);
 
@@ -51,8 +51,9 @@ export function useTween(target, { duration = 650, from } = {}) {
 }
 
 /** 숫자 카운트업 */
-export function useCountUp(target, duration = 360) {
-  const v = useTween([target], { duration, from: [0] });
+// 숫자만 바뀌고 화면이 움직이지 않으므로 '동작 줄이기' 설정에서도 유지한다
+export function useCountUp(target, duration = 1100) {
+  const v = useTween([target], { duration, from: [0], respectReducedMotion: false });
   return v[0] ?? target;
 }
 
