@@ -11,11 +11,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <script type="module" crossorigin src="./assets/index-6xCA3S0_.js"></script>
+    <script type="module" crossorigin src="./assets/index-D1aOMvTq.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-NoJ95rgd.css">
   </head>
   <body>
     <div id="root"></div>
     <noscript>회원관리 화면을 열려면 브라우저 설정에서 JavaScript를 켜 주세요.</noscript>
+    <script>
+      // 앱이 뜨지 않으면(오래된 캐시·구형 브라우저) 빈 화면 대신 안내를 보여 준다.
+      (function () {
+        var shown = false;
+        function fallback() {
+          var root = document.getElementById('root');
+          if (shown || !root || root.children.length) return;
+          shown = true;
+          root.innerHTML = '<div style="max-width:420px;margin:80px auto;padding:0 24px;font-family:sans-serif;color:#f5f5f3;line-height:1.6">'
+            + '<p style="font-size:20px;font-weight:700;margin:0 0 8px">화면을 불러오지 못했습니다</p>'
+            + '<p style="color:#a3a3a0;margin:0 0 20px">새로고침해 보세요. 계속 안 되면 브라우저를 최신 버전으로 업데이트하거나 Chrome·Safari 최신판으로 열어 주세요.</p>'
+            + '<button onclick="location.reload()" style="height:44px;padding:0 24px;border:0;border-radius:999px;background:#c8412e;color:#fff;font-size:15px;font-weight:600">새로고침</button></div>';
+        }
+        window.addEventListener('error', function (e) {
+          // 스크립트 파일 로드 실패 또는 실행 오류만 (글꼴·아이콘 실패는 무시)
+          var t = e.target;
+          if (t && t.tagName && t.tagName !== 'SCRIPT') return;
+          setTimeout(fallback, 300);
+        }, true);
+        window.addEventListener('load', function () { setTimeout(fallback, 4000); });
+      })();
+    </script>
   </body>
 </html>
