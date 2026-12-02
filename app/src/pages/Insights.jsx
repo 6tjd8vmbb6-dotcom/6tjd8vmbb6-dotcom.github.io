@@ -202,6 +202,7 @@ export default function Insights({ db, memberId, onSelect, onOpenReport }) {
               })}
             </tbody>
           </table>
+          <p className="table-note">판정은 국가 고정 기준, 순위는 같은 성별·연령대 측정자 중 위치라 서로 다를 수 있습니다.</p>
         </Reveal>
       </div>
 

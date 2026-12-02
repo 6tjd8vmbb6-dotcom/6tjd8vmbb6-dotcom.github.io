@@ -8,6 +8,8 @@ html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; }
 body { -webkit-tap-highlight-color: transparent; }
 .data-source { margin-top: 24px; }
+/* 표 아래 작은 안내 (등급 vs 연령대 순위) */
+.table-note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-3); }
 
 /* 터치 기기: hover 상태가 눌린 뒤 남지 않게 */
 @media (hover: none) {

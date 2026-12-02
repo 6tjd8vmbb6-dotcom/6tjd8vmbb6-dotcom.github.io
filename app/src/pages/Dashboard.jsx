@@ -64,7 +64,7 @@ export default function Dashboard({ db, onOpenReport, onOpenInsights }) {
           <span>회원 {members.length}명</span>
           <span>측정 {db.sessionCount}회차</span>
         </p>
-        <h1 className="display">회원 대시보드</h1>
+        <h1 className="display">회원 관리</h1>
         <p className="lead">
           <strong>{absent.length > 0 ? `장기 미측정 ${absent.length}명.` : '장기 미측정 회원 없음.'}</strong> {CONFIG.absentMonths}개월 이상 측정하지 않은 회원과 최신 종합등급을 한 화면에서 확인하고, 회원을 눌러 상세 기록을 볼 수 있습니다.
         </p>

@@ -8,7 +8,7 @@ import Report from './pages/Report.jsx';
 import PrintView from './pages/PrintView.jsx';
 
 const TABS = [
-  { id: 'dashboard', label: '대시보드' },
+  { id: 'dashboard', label: '회원 관리' },
   { id: 'insights', label: '시각화·예측' },
   { id: 'report', label: '개인리포트' },
 ];
@@ -44,14 +44,14 @@ export default function App() {
   // 출력 전용 탭: 상단 메뉴 없이 A4 페이지만
   const member = db.members.find((m) => m.id === route.member);
   const missing = route.member && !member;
-  const unavailable = <section className="page"><h1>회원 기록을 찾을 수 없습니다</h1><p>대시보드에서 해당 회원의 측정 CSV를 열어 주세요.</p><a href="#/dashboard">대시보드로 이동</a></section>;
+  const unavailable = <section className="page"><h1>회원 기록을 찾을 수 없습니다</h1><p>회원 관리에서 해당 회원의 측정 CSV를 열어 주세요.</p><a href="#/dashboard">회원 관리로 이동</a></section>;
   if (route.tab === 'print') return member ? <PrintView member={member} noteId={noteId(source, member)} /> : unavailable;
 
   return (
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="brand" aria-label="핏트레이스 대시보드" href="#/dashboard" onClick={(e) => { e.preventDefault(); go('dashboard'); }}>
+          <a className="brand" aria-label="핏트레이스 회원 관리" href="#/dashboard" onClick={(e) => { e.preventDefault(); go('dashboard'); }}>
             <Brand />
           </a>
           <nav className="tabs" role="tablist" aria-label="주요 메뉴">

@@ -75,6 +75,7 @@ export default function MemberDrawer({ member, onClose, onOpenReport, onOpenInsi
 
         <h3 className="drawer-h3">최근 측정 항목 <span className="muted">{fmtShort(member.lastDate)}</span></h3>
         {r.items ? (
+          <>
           <table className="items-table">
             <thead><tr><th>항목</th><th className="num">기록</th><th>판정</th><th className="num">연령대 순위</th></tr></thead>
             <tbody>
@@ -93,6 +94,8 @@ export default function MemberDrawer({ member, onClose, onOpenReport, onOpenInsi
               })}
             </tbody>
           </table>
+          <p className="table-note">판정은 국가 고정 기준, 순위는 같은 성별·연령대 측정자 중 위치입니다.</p>
+          </>
         ) : (
           <p className="muted">{r.label}</p>
         )}
